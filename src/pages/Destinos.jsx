@@ -1,5 +1,6 @@
-import { Link } from 'react-router'
+
 import { useDestinos } from '../hooks/useDestinos.js'
+import TarjetaDestino from '../components/TarjetaDestino.jsx'
 
 export default function Destinos() {
   const { destinos, cargando, error, reintentar } = useDestinos()
@@ -25,19 +26,7 @@ export default function Destinos() {
       )}
 
       {destinos?.map((destino) => (
-        <article key={destino.id}>
-          <h2>{destino.nombre}</h2>
-          <p>{destino.pais}</p>
-          <h3>Actividades</h3>
-
-          <ul>
-            {destino.actividades.map((actividad) => (
-              <li key={actividad}>{actividad}</li>
-            ))}
-          </ul>
-
-          <Link to={`/destinos/${destino.id}`}>Ver vuelos y hoteles</Link>
-        </article>
+        <TarjetaDestino key={destino.id} destino={destino} />
       ))}
     </section>
   )
