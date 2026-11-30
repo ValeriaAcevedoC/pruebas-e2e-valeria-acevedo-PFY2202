@@ -262,6 +262,16 @@ Durante las pruebas pueden aparecer advertencias asociadas al soporte experiment
 
 Estas advertencias no impidieron la instalación, ejecución de pruebas, compilación ni funcionamiento de la aplicación.
 
+
+## Aplicación publicada
+
+La aplicación Rumbo Sur se encuentra disponible en GitHub Pages:
+
+[Acceder a Rumbo Sur](https://valeriaacevedoc.github.io/pruebas-unitarias-valeria-acevedo-PFY2202/)
+
+El despliegue se realiza automáticamente mediante GitHub Actions, ejecutando las pruebas automatizadas y verificando la cobertura antes de publicar la aplicación.
+
+
 ## Conclusión
 
 La incorporación de pruebas automatizadas permitió verificar el comportamiento de los servicios, componentes, navegación e integraciones REST y GraphQL de Rumbo Sur.
