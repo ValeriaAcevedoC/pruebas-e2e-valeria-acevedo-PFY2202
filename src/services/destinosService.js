@@ -45,15 +45,24 @@ async function consultarDestinos(signal) {
     if (signal.aborted) throw error
 
     if (controlador.signal.aborted) {
-      throw new Error('La consulta tardó demasiado. Intenta nuevamente.')
+      throw new Error(
+        'La consulta tardó demasiado. Intenta nuevamente.',
+        { cause: error }
+      )
     }
 
     if (error instanceof SyntaxError) {
-      throw new Error('El servicio devolvió los destinos en un formato incorrecto.')
+      throw new Error(
+        'El servicio devolvió los destinos en un formato incorrecto.',
+        { cause: error }
+      )
     }
 
     if (error instanceof TypeError) {
-      throw new Error('No pudimos conectar con el servicio de destinos.')
+      throw new Error(
+        'No pudimos conectar con el servicio de destinos.',
+        { cause: error }
+      )
     }
 
     throw error

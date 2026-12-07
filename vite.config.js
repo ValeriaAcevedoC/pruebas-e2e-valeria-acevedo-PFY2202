@@ -3,6 +3,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/pruebas-unitarias-valeria-acevedo-PFY2202/',
+  base: '/pruebas-e2e-valeria-acevedo-PFY2202/',
   plugins: [react()],
 })

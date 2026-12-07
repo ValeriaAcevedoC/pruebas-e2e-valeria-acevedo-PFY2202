@@ -12,6 +12,7 @@ export function useDestinos() {
 
   const consultar = useCallback(async () => {
     const controlador = new AbortController()
+
     peticion.current?.abort()
     peticion.current = controlador
 
@@ -37,8 +38,18 @@ export function useDestinos() {
   }, [])
 
   useEffect(() => {
-    consultar()
-    return () => peticion.current?.abort()
+    let activo = true
+
+    queueMicrotask(() => {
+      if (activo) {
+        consultar()
+      }
+    })
+
+    return () => {
+      activo = false
+      peticion.current?.abort()
+    }
   }, [consultar])
 
   function reintentar() {
